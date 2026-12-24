@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: a review desk. Sticky change list on the left, one column of changes; the diff is the widest element. */
+:root {
+  --bg: #f4f5f3; --surface: #ffffff; --fg: #1c2220; --muted: #5a655f; --line: #d7dcd8;
+  --accent: #1d5d78; --accent-fg: #ffffff;
+  --add: #e3f3e7; --add-strong: #b9e2c4; --del: #fbe8e5; --del-strong: #f2c3bc; --hunk: #edf0f4;
+  --note: #fff6d2; --note-line: #e4cf7a; --hit: #fde98a;
+  --ok: #22663d; --ok-bg: #dff1e5; --warn: #8a4b00; --warn-bg: #fdecc8; --bad: #9b2420; --bad-bg: #fbdcd8;
+  --display: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --body: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111513; --surface: #181d1b; --fg: #e2e7e4; --muted: #98a39d; --line: #2b3330;
+  --accent: #74b6d4; --accent-fg: #0d1a20;
+  --add: #14301e; --add-strong: #1f5232; --del: #3a1a18; --del-strong: #5e2a25; --hunk: #1b222b;
+  --note: #2c2814; --note-line: #6d5f22; --hit: #5a4c10;
+  --ok: #8fd4a7; --ok-bg: #173523; --warn: #f0c27a; --warn-bg: #3a2a0e; --bad: #f2a29a; --bad-bg: #3f1b18;
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #111513; --surface: #181d1b; --fg: #e2e7e4; --muted: #98a39d; --line: #2b3330;
+  --accent: #74b6d4; --accent-fg: #0d1a20;
+  --add: #14301e; --add-strong: #1f5232; --del: #3a1a18; --del-strong: #5e2a25; --hunk: #1b222b;
+  --note: #2c2814; --note-line: #6d5f22; --hit: #5a4c10;
+  --ok: #8fd4a7; --ok-bg: #173523; --warn: #f0c27a; --warn-bg: #3a2a0e; --bad: #f2a29a; --bad-bg: #3f1b18;
+  color-scheme: dark; }
+body { background: var(--bg); color: var(--fg); font: 15px/1.55 var(--body); }
+.page { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 32px; max-width: 1240px; margin: 0 auto;
+  padding-block: 32px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+aside { position: sticky; top: calc(16px + env(safe-area-inset-top, 0px)); align-self: start; display: grid; gap: 16px; }
+main { min-width: 0; display: grid; gap: 40px; }
+/* Grid and flex children default to min-width: auto, so one long line (the push command, a wide pre) widens the
+   whole page instead of scrolling inside its box. */
+main > *, .grid > *, .cmdrow > * { min-width: 0; }
+p, li { overflow-wrap: anywhere; }
+h1 { font: 600 30px/1.15 var(--display); margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+h2 { font: 600 23px/1.2 var(--display); margin: 4px 0 10px; text-wrap: balance; }
+h3 { font: 600 13px/1.3 var(--body); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted);
+  margin: 26px 0 8px; }
+h4 { font: 600 14px/1.3 var(--body); margin: 0 0 4px; }
+.hint { text-transform: none; letter-spacing: 0; font-weight: 400; margin-left: 6px; }
+p { margin: 0 0 10px; max-width: 72ch; }
+ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; max-width: 80ch; }
+code { font: 0.88em var(--mono); background: var(--hunk); padding: 1px 4px; border-radius: 3px; }
+.intro { display: grid; gap: 14px; }
+.status { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 12px 16px; }
+.status h3 { margin-top: 0; }
+.toc { list-style: none; padding: 0; margin: 0; display: grid; gap: 2px; }
+.toc li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 8px; }
+.toc a { display: grid; grid-template-columns: 22px minmax(0, 1fr); color: var(--fg); text-decoration: none;
+  padding: 6px 4px; border-radius: 4px; font-size: 14px; line-height: 1.35; }
+.toc a:hover, .toc a:focus-visible { background: var(--surface); outline: none; }
+.tnum { font: 500 13px var(--mono); color: var(--muted); }
+.tstate, .chip { font: 500 12px/1 var(--body); padding: 5px 8px; border-radius: 999px; white-space: nowrap; }
+.tstate { margin-top: 5px; color: var(--muted); border: 1px solid var(--line); }
+.tstate.approve { color: var(--ok); background: var(--ok-bg); border-color: transparent; }
+.tstate.question { color: var(--warn); background: var(--warn-bg); border-color: transparent; }
+.tally { font-size: 13px; color: var(--muted); }
+.change { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 24px 28px; min-width: 0; }
+.eyebrow { font: 500 12px var(--mono); color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip.unchanged { color: var(--ok); background: var(--ok-bg); }
+.chip.loud { color: var(--warn); background: var(--warn-bg); }
+.chip.results { color: var(--bad); background: var(--bad-bg); }
+.chip.plain { color: var(--muted); border: 1px solid var(--line); }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.grid h3 { margin-top: 22px; }
+details.ev { border: 1px solid var(--line); border-radius: 6px; margin: 6px 0; background: var(--bg); }
+details.ev > summary { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; cursor: pointer;
+  padding: 8px 12px; font-size: 14px; }
+.evresult { font: 13px var(--mono); color: var(--muted); }
+pre { margin: 0; padding: 10px 12px; overflow-x: auto; font: 12.5px/1.5 var(--mono); }
+pre.cmd { color: var(--accent); border-top: 1px solid var(--line); }
+pre.out { color: var(--fg); }
+pre.prose { white-space: pre-wrap; font: 13.5px/1.55 var(--body); border-top: 1px solid var(--line); max-width: 90ch; }
+details.file { border: 1px solid var(--line); border-radius: 6px; margin: 8px 0; overflow: hidden; }
+details.file > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 12px;
+  background: var(--hunk); cursor: pointer; font: 13px var(--mono); }
+.path { font-weight: 500; overflow-wrap: anywhere; }
+.tag { font: 500 11px var(--body); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted);
+  border: 1px solid var(--line); border-radius: 3px; padding: 2px 5px; }
+.counts { margin-left: auto; font-variant-numeric: tabular-nums; }
+.plus { color: var(--ok); } .minus { color: var(--bad); }
+.diff { overflow-x: auto; }
+.diff table { border-collapse: collapse; width: 100%; font: 12.5px/1.5 var(--mono); }
+.diff td { padding: 0 8px; vertical-align: top; }
+.diff td.ln { width: 1%; min-width: 3.2em; text-align: right; color: var(--muted); user-select: none;
+  font-variant-numeric: tabular-nums; }
+.diff td.code { white-space: pre; }
+.sign { display: inline-block; width: 1.2em; color: var(--muted); user-select: none; }
+tr.add { background: var(--add); } tr.add td.ln { background: var(--add-strong); }
+tr.del { background: var(--del); } tr.del td.ln { background: var(--del-strong); }
+tr.hunk td { background: var(--hunk); color: var(--muted); padding-block: 3px; }
+tr.hit td.code { box-shadow: inset 0 0 0 999px color-mix(in srgb, var(--hit) 45%, transparent); }
+tr.note td { padding: 10px 12px; background: var(--surface); }
+.notebox { background: var(--note); border: 1px solid var(--note-line); border-radius: 5px; padding: 8px 12px;
+  font: 14px/1.5 var(--body); white-space: normal; max-width: 80ch; }
+.notebox::before { content: "Note"; display: block; font: 600 11px var(--body); text-transform: uppercase;
+  letter-spacing: 0.06em; color: var(--muted); margin-bottom: 2px; }
+.verdict { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); display: grid; gap: 8px; }
+.vbtns { display: flex; flex-wrap: wrap; gap: 8px; }
+button { font: 500 14px var(--body); padding: 8px 16px; border-radius: 6px; border: 1px solid var(--line);
+  background: var(--bg); color: var(--fg); cursor: pointer; }
+button:hover { border-color: var(--accent); }
+button:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button[data-v="approve"][aria-pressed="true"] { background: var(--ok-bg); color: var(--ok); border-color: var(--ok); }
+button[data-v="question"][aria-pressed="true"] { background: var(--warn-bg); color: var(--warn); border-color: var(--warn); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+label { font-size: 13px; color: var(--muted); }
+textarea { font: 14px/1.4 var(--body); padding: 8px 10px; border-radius: 6px; border: 1px solid var(--line);
+  background: var(--bg); color: var(--fg); width: 100%; box-sizing: border-box; resize: vertical; }
+.cbtn { position: fixed; z-index: 20; padding: 4px 10px; font-size: 13px; background: var(--accent);
+  color: var(--accent-fg); border-color: var(--accent); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); }
+.cbtn[hidden], .chint[hidden] { display: none; }
+.chint { font-size: 13px; color: var(--muted); margin-top: 8px; }
+.vstate { font-size: 13px; color: var(--muted); min-height: 1.3em; }
+.push { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 20px 28px; }
+.push h2 { margin-top: 0; }
+.cmdrow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0 14px; }
+.cmdrow pre { background: var(--hunk); border-radius: 6px; flex: 1 1 260px; min-width: 0; }
+@media (max-width: 860px) {
+  .page { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  aside { position: static; }
+  .grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .change, .push { padding: 18px 16px; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+{{EXTRA_CSS}}</style>
+
+<div class="page">
+  <aside>
+    <h1>{{TITLE}}</h1>
+    <ol class="toc">{{TOC}}</ol>
+    <div class="tally" id="tally">Verdicts load when the page is opened on claude.ai.</div>
+    <div class="chint" id="chint" hidden>Select text in a change, including diff lines, to comment on it.</div>
+  </aside>
+  <main>
+    <section class="intro">{{INTRO}}<div class="status"><h3>Before you start</h3>{{STATUS}}</div></section>
+    {{CHANGES}}
+    {{FOOTER}}
+  </main>
+</div>
+
+<script>
+const IDS = {{IDS}};
+const LABEL = { approve: "Approved", question: "Question" };
+const boxes = Object.fromEntries([...document.querySelectorAll(".verdict")].map((b) => [b.dataset.id, b]));
+const verdicts = {};
+const savedNotes = {};
+const NOTE_SAVE_DELAY_MS = 800;
+const DRAFT_KEY_PREFIX = "review-note-draft:";
+
+function readDraft(id) { try { return localStorage.getItem(DRAFT_KEY_PREFIX + id); } catch { return null; } }
+function writeDraft(id, text) { try { localStorage.setItem(DRAFT_KEY_PREFIX + id, text); } catch { /* storage blocked: the db save still runs */ } }
+
+Object.entries(boxes).forEach(([id, box]) => {
+  const draft = readDraft(id);
+  if (draft) box.querySelector("textarea").value = draft;
+});
+
+function stateText(box, text) { box.querySelector(".vstate").textContent = text; }
+
+function renderTally() {
+  const n = IDS.filter((id) => verdicts[id] === "approve").length;
+  const q = IDS.filter((id) => verdicts[id] === "question").length;
+  document.getElementById("tally").textContent =
+    `${n} of ${IDS.length} approved` + (q ? `, ${q} with a question` : "");
+}
+
+function render(id, doc) {
+  const box = boxes[id];
+  if (!box || !doc) return;
+  verdicts[id] = doc.verdict;
+  box.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === doc.verdict)));
+  const area = box.querySelector("textarea");
+  // Only replace text the viewer has not edited since the last saved version; anything else would wipe a draft.
+  if (area.value === (savedNotes[id] ?? "")) area.value = doc.note || "";
+  savedNotes[id] = doc.note || "";
+  const when = doc.at ? new Date(doc.at).toLocaleString([], { dateStyle: "short", timeStyle: "short" }) : "";
+  stateText(box, `${LABEL[doc.verdict] || doc.verdict}, saved ${when}. Claude reads it from here.`);
+  const chip = document.querySelector(`.tstate[data-for="${id}"]`);
+  if (chip) { chip.textContent = (LABEL[doc.verdict] || "open").toLowerCase(); chip.className = `tstate ${doc.verdict}`; }
+  renderTally();
+}
+
+function unavailable(reason) {
+  Object.values(boxes).forEach((box) => {
+    box.querySelectorAll("button").forEach((b) => (b.disabled = true));
+    stateText(box, reason);
+  });
+  document.getElementById("tally").textContent = "Verdicts can't be saved in this view.";
+}
+
+{{PUSH_SCRIPT}}(async () => {
+  let db = null;
+  try { db = window.claude && window.claude.use ? await window.claude.use("db") : null; } catch { db = null; }
+  if (!db) { unavailable("Saving isn't available here (signed out or outside claude.ai). Reply in the terminal instead."); return; }
+  const col = db.collection("verdicts");
+  const timer = setTimeout(() => (document.getElementById("tally").textContent = "Still loading saved verdicts…"), 10000);
+  col.onSnapshot(
+    (snap) => { clearTimeout(timer); renderTally(); snap.docs.forEach((d) => render(d.id, d.data())); },
+    (err) => { clearTimeout(timer); unavailable(`Saved verdicts couldn't be loaded (${err.code}). Reply in the terminal instead.`); }
+  );
+  Object.entries(boxes).forEach(([id, box]) => {
+    box.querySelectorAll("button").forEach((b) => b.addEventListener("click", async () => {
+      const note = box.querySelector("textarea").value.trim();
+      stateText(box, "Saving…");
+      try { await col.doc(id).set({ verdict: b.dataset.v, note, at: new Date().toISOString() }); }
+      catch (err) { stateText(box, `Not saved (${err.code || err.message}). Reply in the terminal instead.`); }
+    }));
+    const area = box.querySelector("textarea");
+    let pending = null;
+    area.addEventListener("input", () => {
+      writeDraft(id, area.value);
+      clearTimeout(pending);
+      pending = setTimeout(async () => {
+        const note = area.value.trim();
+        stateText(box, "Saving note…");
+        try { await col.doc(id).set({ verdict: verdicts[id] || "open", note, at: new Date().toISOString() }); }
+        catch (err) { stateText(box, `Note not saved (${err.code || err.message}); it stays in this browser as a draft.`); }
+      }, NOTE_SAVE_DELAY_MS);
+    });
+  });
+})();
+
+(async () => {
+  let comments = null;
+  try { comments = window.claude && window.claude.use ? await window.claude.use("comments") : null; } catch { comments = null; }
+  if (!comments) return;
+  document.getElementById("chint").hidden = false;
+  const btn = document.createElement("button");
+  btn.type = "button"; btn.className = "cbtn"; btn.textContent = "Comment"; btn.hidden = true;
+  document.body.appendChild(btn);
+  let saved = null;
+
+  function selectedRangeInChange() {
+    const sel = getSelection();
+    if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return null;
+    const range = sel.getRangeAt(0);
+    const node = range.commonAncestorContainer;
+    const host = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
+    return host && host.closest(".change") ? range : null;
+  }
+
+  document.addEventListener("selectionchange", () => {
+    const range = selectedRangeInChange();
+    if (!range) { if (document.activeElement !== btn) { btn.hidden = true; saved = null; } return; }
+    saved = range.cloneRange();
+    const rects = range.getClientRects();
+    const last = rects.length ? rects[rects.length - 1] : range.getBoundingClientRect();
+    btn.style.top = `${Math.min(last.bottom + 6, innerHeight - 40)}px`;
+    btn.style.left = `${Math.max(8, Math.min(last.right, innerWidth - 100))}px`;
+    btn.hidden = false;
+  });
+  // Keep the selection alive while the button is pressed.
+  btn.addEventListener("mousedown", (ev) => ev.preventDefault());
+  btn.addEventListener("click", async () => {
+    if (!saved) return;
+    try { await comments.openComposer({ range: saved }); }
+    catch (err) { if (err.code === "unavailable") { btn.remove(); document.getElementById("chint").hidden = true; } }
+    btn.hidden = true;
+  });
+})();
+</script>
+</html>

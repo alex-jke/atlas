@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "autoCompactWindow": 200000,
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|clear",
+        "hooks": [
+          {"type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/session_start.sh\""}
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "Edit(/notes/**)",
+      "Write(/notes/**)",
+      "Edit(/.claude/hub/outbox/**)",
+      "Write(/.claude/hub/outbox/**)",
+      "Bash(git status:*)",
+      "Bash(git rev-parse:*)",
+      "Bash(git ls-files:*)",
+      "Bash(.claude/tools/atlas.sh find:*)",
+      "Bash(.claude/tools/atlas.sh show:*)",
+      "Bash(.claude/tools/atlas.sh budget:*)",
+      "Bash(.claude/tools/atlas.sh usage:*)",
+      "Bash(.claude/tools/atlas.sh notice:*)",
+      "Bash(.claude/tools/atlas.sh board:*)"
+    ],
+    "ask": [
+      "Edit(/.claude/settings.json)",
+      "Edit(/.claude/settings.local.json)",
+      "Bash(.claude/tools/atlas.sh board *--force*)",
+      "Edit(/.claude/preferences/**)",
+      "Write(/.claude/preferences/**)",
+      "Bash(git push:*)",
+      "Bash(git reset --hard:*)",
+      "Bash(git rebase:*)",
+      "Bash(git filter-repo:*)",
+      "Bash(gh repo edit:*)",
+      "Bash(gh pr create:*)",
+      "Bash(gh pr merge:*)"
+    ],
+    "deny": [
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(git push --no-verify:*)",
+      "Bash(git add -f:*)",
+      "Bash(gh repo delete:*)",
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(**/.netrc)",
+      "Read(~/.ssh/**)",
+      "Read(~/.gnupg/**)",
+      "Read(~/.aws/**)",
+      "Read(~/.config/gh/**)",
+      "Read(~/Library/Keychains/**)",
+      "Read(~/Library/Mail/**)",
+      "Read(~/Library/Messages/**)",
+      "Read(~/.claude.json)"
+    ]
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(bin/atlas check:*)",
+      "Bash(bin/atlas index:*)",
+      "Bash(bin/atlas find:*)",
+      "Bash(bin/atlas show:*)",
+      "Bash(bin/atlas status:*)",
+      "Bash(bin/atlas config:*)",
+      "Bash(bin/atlas detect:*)",
+      "Bash(bin/atlas inventory:*)",
+      "Bash(bin/atlas projects:*)",
+      "Bash(bin/atlas setup --questions)",
+      "Bash(bin/atlas collect:*)",
+      "Bash(bin/atlas send:*)",
+      "Bash(bin/atlas inbox:*)",
+      "Bash(bin/atlas drift:*)",
+      "Bash(bin/atlas ticket:*)",
+      "Bash(bin/atlas sessions:*)",
+      "Bash(bin/atlas logs:*)",
+      "Bash(bin/atlas budget:*)",
+      "Bash(bin/atlas usage:*)",
+      "Bash(bin/atlas board:*)",
+      "Bash(bin/atlas notice:*)",
+      "Bash(bin/atlas schedule show:*)",
+      "Bash(bin/atlas updates list:*)",
+      "Bash(bin/atlas weekly signals:*)",
+      "Bash(bin/atlas feedback:*)",
+      "Bash(git status:*)",
+      "Edit(/local/**)",
+      "Write(/local/**)"
+    ],
+    "ask": [
+      "Bash(bin/atlas setup --set:*)",
+      "Bash(bin/atlas onboard:*)",
+      "Bash(bin/atlas disconnect:*)",
+      "Bash(bin/atlas spawn:*)",
+      "Bash(bin/atlas clear:*)",
+      "Bash(bin/atlas stop:*)",
+      "Bash(bin/atlas ask:*)",
+      "Bash(bin/atlas schedule activate:*)",
+      "Bash(bin/atlas schedule remove:*)",
+      "Bash(bin/atlas updates approve:*)",
+      "Bash(gh api:*)",
+      "Bash(git push:*)"
+    ],
+    "deny": [
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(git add -f:*)",
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Read(**/.netrc)",
+      "Read(~/.ssh/**)",
+      "Read(~/.gnupg/**)",
+      "Read(~/.aws/**)",
+      "Read(~/.config/gh/**)",
+      "Read(~/Library/Keychains/**)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {"hooks": [{"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/hooks/hub_start.py\""}]}
+    ],
+    "UserPromptSubmit": [
+      {"hooks": [
+        {"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/hooks/context_nudge.py\""},
+        {"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/hooks/notices.py\" hub"}
+      ]}
+    ],
+    "UserPromptExpansion": [
+      {"matcher": "to", "hooks": [
+        {"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/hooks/send_to_project.py\""}
+      ]}
+    ],
+    "Stop": [
+      {"hooks": [{"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/hooks/clear_question_guard.py\""}]}
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "python3 \"${CLAUDE_PROJECT_DIR:-.}/hooks/statusline.py\" hub",
+    "refreshInterval": 60
+  }
+}

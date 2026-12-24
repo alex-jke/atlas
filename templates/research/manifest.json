@@ -1,0 +1,42 @@
+{
+  "extends": "base",
+  "claude_md_extra": "claude-md-extra.md",
+  "settings": {
+    "permissions": {
+      "allow": [
+        "WebSearch",
+        "WebFetch",
+        "Bash(.claude/tools/lit_cache.sh)",
+        "Bash(pdfinfo:*)"
+      ]
+    },
+    "hooks": {
+      "Stop": [
+        {"hooks": [{"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/tools/check_decisions.py\" --hook"}]}
+      ]
+    }
+  },
+  "files": [
+    {"src": ".claude/agents/domain-expert.md"},
+    {"src": ".claude/agents/theory-expert.md"},
+    {"src": ".claude/agents/supervisor.md"},
+    {"src": ".claude/skills/experiment/SKILL.md"},
+    {"src": ".claude/skills/literature/SKILL.md"},
+    {"src": ".claude/skills/fork-change/SKILL.md"},
+    {"src": ".claude/skills/server-sync/SKILL.md"},
+    {"src": ".claude/skills/teammate-message/SKILL.md"},
+    {"src": ".claude/tools/lit_cache.sh"},
+    {"src": ".claude/tools/remote.sh"},
+    {"src": ".claude/tools/run_queue.sh"},
+    {"src": ".claude/tools/watch_queues.sh"},
+    {"src": ".claude/tools/gpu_yield.sh"},
+    {"src": ".claude/tools/export_runs.py"},
+    {"src": ".claude/tools/check_decisions.py"},
+    {"src": ".claude/tools/live_code.py"},
+    {"src": "notes/local.env"},
+    {"src": "notes/NOTES.md"},
+    {"src": "notes/ABLATIONS.md"},
+    {"src": "notes/RELATED_WORK.md"},
+    {"src": "notes/AI_USAGE.md"}
+  ]
+}

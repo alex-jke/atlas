@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Launcher, so `atlas ...` works from any folder and through a symlink. Python 3.9+, standard library only.
+set -euo pipefail
+self="$0"
+while [ -L "$self" ]; do
+  link="$(readlink "$self")"
+  case "$link" in /*) self="$link" ;; *) self="$(dirname "$self")/$link" ;; esac
+done
+root="$(CDPATH="" cd -- "$(dirname "$self")/.." && pwd)"
+# -I: nothing is imported from the current folder or PYTHONPATH
+exec "${ATLAS_PYTHON:-python3}" -I "$root/bin/run_atlas.py" "$@"

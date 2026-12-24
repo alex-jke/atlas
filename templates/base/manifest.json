@@ -1,0 +1,26 @@
+{
+  "files": [
+    {"src": ".claude/settings.json"},
+    {"src": ".claude/hooks/session_start.sh"},
+    {"src": ".claude/tools/atlas.sh"},
+    {"src": ".claude/tools/scan_private.py"},
+    {"src": ".claude/tools/pre_push_scan.sh"},
+    {"src": ".claude/skills/hub/SKILL.md"},
+    {"src": ".claude/preferences/INDEX.md"},
+    {"src": "notes/NOTES.md"},
+    {"src": ".claude/tools/session_check.sh", "tiers": "ML"},
+    {"src": ".claude/skills/harness-review/SKILL.md", "tiers": "ML"},
+    {"src": ".claude/agents/reviewer.md", "tiers": "ML"},
+    {"src": ".claude/agents/worker.md", "tiers": "ML"},
+    {"src": "notes/PLAN.md"},
+    {"src": "notes/QUESTIONS.md", "tiers": "ML"},
+    {"src": "notes/HARNESS.md", "tiers": "ML"},
+    {"src": "notes/progress.json", "tiers": "ML"},
+    {"src": ".claude/tools/review_page.py", "tiers": "ML"},
+    {"src": ".claude/tools/review_page_template.html", "tiers": "ML"},
+    {"src": ".claude/agents/supervisor.md", "tiers": "L"},
+    {"src": ".claude/agents/verifier.md", "tiers": "L"},
+    {"src": ".claude/agents/hub-communicator.md", "tiers": "L"},
+    {"src": ".claude/AUTONOMOUS_BLOCK.md", "tiers": "L"}
+  ]
+}

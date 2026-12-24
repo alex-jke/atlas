@@ -1,0 +1,22 @@
+{
+  "enabled": true,
+  "autoAllowBashIfSandboxed": true,
+  "filesystem": {
+    "allowWrite": ["~/.cache", "~/.local/share/uv"],
+    "denyRead": ["~/.ssh", "~/.gnupg", "~/.aws", "~/.config/gh", "~/Library/Keychains",
+                 "~/Library/Mail", "~/Library/Messages", "~/.claude.json"]
+  },
+  "network": {
+    "allowedDomains": [
+      "github.com",
+      "api.github.com",
+      "codeload.github.com",
+      "objects.githubusercontent.com",
+      "raw.githubusercontent.com",
+      "pypi.org",
+      "files.pythonhosted.org",
+      "registry.npmjs.org"
+    ]
+  },
+  "excludedCommands": ["gh *", "git push *", "git fetch *", "git pull *"]
+}

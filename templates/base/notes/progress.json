@@ -1,0 +1,5 @@
+{
+  "phases": [{"id": "P1", "name": "TODO", "state": "active"}],
+  "steps": [{"name": "fill in the plan", "state": "active"}],
+  "now": "fill in notes/PLAN.md"
+}

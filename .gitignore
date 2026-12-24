@@ -1,0 +1,8 @@
+# Everything personal lives here: config, registry, own kb entries, mail, reports, state. Never commit it.
+/local/
+.claude/settings.local.json
+.claude/worktrees/
+__pycache__/
+*.pyc
+.DS_Store
+.pytest_cache/

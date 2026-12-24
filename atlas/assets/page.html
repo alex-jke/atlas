@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@@TITLE@@</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* layout: sticky tab bar over one readable column; reports may open with a verification box */
+:root{--bg:#f6f7f5;--fg:#1d2321;--muted:#5d6763;--line:#d9dedb;--accent:#2f6f5e;--note:#fbf3df;--noteline:#d9b65c;--code:#eceeeb;
+--sans:system-ui,-apple-system,"Segoe UI",sans-serif;--mono:ui-monospace,"SF Mono",Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151a18;--fg:#e3e8e5;--muted:#9aa5a0;--line:#2c3431;--accent:#7cc4ad;--note:#2a2618;--noteline:#8a7535;--code:#202725;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#151a18;--fg:#e3e8e5;--muted:#9aa5a0;--line:#2c3431;--accent:#7cc4ad;--note:#2a2618;--noteline:#8a7535;--code:#202725;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 var(--sans)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.2rem;padding-block:.7rem}
+header h1{font-size:1.05rem;margin:0}
+nav{display:flex;gap:.3rem;flex-wrap:wrap;margin-left:auto}
+nav a{padding:.25rem .7rem;border-radius:4px;color:var(--fg);text-decoration:none;font-weight:600;font-size:14px}
+nav a.on{background:var(--accent);color:var(--bg)}
+nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main{padding-block:1.2rem 4rem}
+.tab{border-bottom:1px solid var(--line);padding-bottom:2rem}
+article h1{font-size:1.6rem;line-height:1.25;text-wrap:balance} article h2{font-size:1.25rem;margin-top:2.2rem;border-bottom:1px solid var(--line);padding-bottom:.2rem} article h3{font-size:1.05rem}
+article p,article li{max-width:72ch} a{color:var(--accent)}
+code{font:.86em var(--mono);background:var(--code);padding:.05em .3em;border-radius:3px;overflow-wrap:anywhere}
+blockquote{margin:0;border-left:3px solid var(--line);padding-left:1rem;color:var(--muted)}
+article table,.check table{display:block;overflow-x:auto;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:.4rem .5rem;text-align:left;vertical-align:top;min-width:6rem}
+.check{background:var(--note);border:1px solid var(--noteline);border-radius:6px;padding:.2rem 1rem;margin-block:1rem 1.5rem;font-size:14px}
+@@NOTES_CSS@@
+</style>
+<header><div class="wrap"><h1>@@TITLE@@</h1><nav>@@NAV@@</nav></div></header>
+<main class="wrap">@@SECTIONS@@</main>
+<script>
+(function(){var ids=[@@IDS@@];function show(){var h=location.hash.slice(1);if(ids.indexOf(h)<0)h=ids[0];
+ids.forEach(function(i){var s=document.getElementById("v-"+i);if(s)s.hidden=i!==h});
+document.querySelectorAll("nav a").forEach(function(a){a.classList.toggle("on",a.dataset.t===h)});window.scrollTo(0,0)}
+addEventListener("hashchange",show);show();})();
+</script>
+@@NOTES_SCRIPT@@
+</html>
