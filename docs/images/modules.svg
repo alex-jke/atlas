@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="t d">
+  <title id="t">Where the eight optional modules plug in</title>
+  <desc id="d">Between your projects and you: watchdog, which notifies you, and away, which refuses prompts while you are gone. Between you and the hub: remote_control and overview. At the projects: board. At the hub: weekly_review, second_model and updates.</desc>
+  <style>
+    :root { --bg:#f6f8fb; --card:#ffffff; --ink:#16202c; --muted:#566273; --line:#c3ccd8; --hub:#2348c4; --hub-s:#e3e9fa;
+            --you:#9a4a08; --you-s:#fbebd5; --mod:#6b3fa0; --mod-s:#efe6fa; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#111821; --card:#1a232f; --ink:#e5eaf1; --muted:#9ba7b7; --line:#3a4757;
+            --hub:#8aa4ff; --hub-s:#1c2746; --you:#f2ae63; --you-s:#34261a; --mod:#c8a6f2; --mod-s:#2a1f3a; } }
+    text { font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif; fill:var(--ink); text-anchor:middle; }
+    .h { font-size:17px; font-weight:600; } .s { font-size:12.5px; fill:var(--muted); }
+    .n { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:14px; font-weight:600; fill:var(--mod); }
+    .bg { fill:var(--bg); stroke:var(--line); } .card { fill:var(--card); stroke:var(--line); stroke-width:1.4; }
+    .hub { fill:var(--hub-s); stroke:var(--hub); stroke-width:1.6; } .you { fill:var(--you-s); stroke:var(--you); stroke-width:1.4; }
+    .mod { fill:var(--mod-s); stroke:var(--mod); stroke-width:1.4; }
+    .a { fill:none; stroke:var(--muted); stroke-width:1.6; } .ah { fill:var(--muted); }
+  </style>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0L10,5L0,10z"/></marker></defs>
+  <rect class="bg" x="1" y="1" width="958" height="498" rx="14"/>
+
+  <path class="a" d="M850,150 V56 H100 V146" marker-end="url(#ah)"/>
+  <rect class="mod" x="350" y="26" width="260" height="60" rx="10"/>
+  <text class="n" x="480" y="51">watchdog</text><text class="s" x="480" y="71">tells you when a session waits or asks</text>
+
+  <rect class="you" x="30" y="150" width="140" height="110" rx="10"/>
+  <text class="h" x="100" y="202">You</text><text class="s" x="100" y="224">desk or phone</text>
+  <rect class="hub" x="410" y="150" width="140" height="110" rx="10"/>
+  <text class="h" x="480" y="202">Hub</text><text class="s" x="480" y="224">bin/atlas</text>
+  <rect class="card" x="780" y="150" width="150" height="110" rx="10"/>
+  <text class="h" x="855" y="202">Projects</text><text class="s" x="855" y="224">their sessions</text>
+
+  <path class="a" d="M172,178 H406" marker-end="url(#ah)"/>
+  <rect class="mod" x="198" y="152" width="180" height="50" rx="10"/>
+  <text class="n" x="288" y="173">remote_control</text><text class="s" x="288" y="191">reach the hub from afar</text>
+  <path class="a" d="M408,235 H174" marker-end="url(#ah)"/>
+  <rect class="mod" x="198" y="210" width="180" height="50" rx="10"/>
+  <text class="n" x="288" y="231">overview</text><text class="s" x="288" y="249">sessions, budget, mail</text>
+
+  <path class="a" d="M552,172 H776" marker-start="url(#ah)" marker-end="url(#ah)"/>
+  <path class="a" d="M746,230 H776" marker-start="url(#ah)" marker-end="url(#ah)"/>
+  <rect class="mod" x="574" y="200" width="168" height="54" rx="10"/>
+  <text class="n" x="658" y="222">board</text><text class="s" x="658" y="241">claims on shared servers</text>
+
+  <path class="a" d="M855,262 V316 H100 V264"/>
+  <rect class="mod" x="350" y="286" width="260" height="60" rx="10"/>
+  <text class="n" x="480" y="311">away</text><text class="s" x="480" y="331">refuses prompts while you are gone</text>
+
+  <text class="s" x="480" y="378">at the hub</text>
+  <rect class="mod" x="30" y="394" width="286" height="76" rx="10"/>
+  <text class="n" x="173" y="422">weekly_review</text><text class="s" x="173" y="446">what slowed you down last week</text>
+  <rect class="mod" x="337" y="394" width="286" height="76" rx="10"/>
+  <text class="n" x="480" y="422">second_model</text><text class="s" x="480" y="446">reading and drafts by another model</text>
+  <rect class="mod" x="644" y="394" width="286" height="76" rx="10"/>
+  <text class="n" x="787" y="422">updates</text><text class="s" x="787" y="446">reports wait for your approval</text>
+</svg>

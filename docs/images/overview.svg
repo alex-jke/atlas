@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-labelledby="t d">
+  <title id="t">How Atlas connects you, the hub and your projects</title>
+  <desc id="d">You talk to the hub. The hub keeps the knowledge base and the registry, puts messages into each project's inbox, collects their outboxes and starts sessions. Each project keeps its own rules. Projects share notices, usage readings and board claims through a cache folder.</desc>
+  <style>
+    :root { --bg:#f6f8fb; --card:#ffffff; --ink:#16202c; --muted:#566273; --line:#c3ccd8; --hub:#2348c4; --hub-s:#e3e9fa;
+            --you:#9a4a08; --you-s:#fbebd5; --data:#0c6a62; --data-s:#daf0ec; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#111821; --card:#1a232f; --ink:#e5eaf1; --muted:#9ba7b7; --line:#3a4757;
+            --hub:#8aa4ff; --hub-s:#1c2746; --you:#f2ae63; --you-s:#34261a; --data:#4cc7b6; --data-s:#112e2b; } }
+    text { font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif; fill:var(--ink); }
+    .h { font-size:17px; font-weight:600; } .s { font-size:13px; fill:var(--muted); }
+    .m { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12.5px; fill:var(--muted); }
+    .mid { text-anchor:middle; } .end { text-anchor:end; }
+    .bg { fill:var(--bg); stroke:var(--line); } .card { fill:var(--card); stroke:var(--line); stroke-width:1.4; }
+    .hub { fill:var(--hub-s); stroke:var(--hub); stroke-width:1.6; } .you { fill:var(--you-s); stroke:var(--you); stroke-width:1.4; }
+    .data { fill:var(--data-s); stroke:var(--data); stroke-width:1.4; }
+    .a { fill:none; stroke:var(--muted); stroke-width:1.6; } .d { stroke-dasharray:5 4; } .ah { fill:var(--muted); }
+  </style>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0L10,5L0,10z"/></marker></defs>
+  <rect class="bg" x="1" y="1" width="958" height="558" rx="14"/>
+
+  <rect class="you" x="370" y="24" width="220" height="60" rx="10"/>
+  <text class="h mid" x="480" y="50">You</text>
+  <text class="s mid" x="480" y="70">set goals, decide, approve</text>
+  <path class="a" d="M480,86 V140" marker-start="url(#ah)" marker-end="url(#ah)"/>
+  <text class="s" x="492" y="118">ask, decide, read the desk</text>
+
+  <rect class="data" x="30" y="142" width="250" height="84" rx="10"/>
+  <text class="h mid" x="155" y="170">Your data</text>
+  <text class="s mid" x="155" y="191">registry, mail, tickets, desk</text>
+  <text class="m mid" x="155" y="211">local/ (never in git)</text>
+
+  <rect class="hub" x="350" y="142" width="260" height="84" rx="10"/>
+  <text class="h mid" x="480" y="170">Atlas hub</text>
+  <text class="s mid" x="480" y="191">a Claude session in this folder</text>
+  <text class="m mid" x="480" y="211">bin/atlas</text>
+
+  <rect class="data" x="680" y="142" width="250" height="84" rx="10"/>
+  <text class="h mid" x="805" y="170">Knowledge base</text>
+  <text class="s mid" x="805" y="191">facts, lessons, practices</text>
+  <text class="m mid" x="805" y="211">kb/ + local/kb/</text>
+
+  <path class="a" d="M348,184 H284" marker-start="url(#ah)" marker-end="url(#ah)"/>
+  <path class="a" d="M612,184 H676" marker-start="url(#ah)" marker-end="url(#ah)"/>
+
+  <path class="a" d="M400,228 V268 H155 V312" marker-end="url(#ah)"/>
+  <path class="a" d="M440,228 V312" marker-end="url(#ah)"/>
+  <path class="a d" d="M520,312 V230" marker-end="url(#ah)"/>
+  <path class="a" d="M560,228 V268 H770 V312" marker-end="url(#ah)"/>
+  <path class="a d" d="M850,312 V230" marker-end="url(#ah)"/>
+  <text class="s end" x="388" y="260">messages, new sessions</text>
+  <text class="s" x="530" y="300">results, lessons</text>
+  <text class="s" x="860" y="284">look up</text>
+
+  <g>
+    <rect class="card" x="30" y="316" width="280" height="126" rx="10"/>
+    <rect class="card" x="340" y="316" width="280" height="126" rx="10"/>
+    <rect class="card" x="650" y="316" width="280" height="126" rx="10"/>
+    <text class="h mid" x="170" y="344">Project A</text><text class="h mid" x="480" y="344">Project B</text><text class="h mid" x="790" y="344">Project C</text>
+    <text class="s mid" x="170" y="366">own CLAUDE.md, permissions, hooks</text>
+    <text class="s mid" x="480" y="366">own CLAUDE.md, permissions, hooks</text>
+    <text class="s mid" x="790" y="366">own CLAUDE.md, permissions, hooks</text>
+  </g>
+  <g>
+    <rect class="hub" x="48" y="384" width="116" height="40" rx="7"/><rect class="hub" x="176" y="384" width="116" height="40" rx="7"/>
+    <rect class="hub" x="358" y="384" width="116" height="40" rx="7"/><rect class="hub" x="486" y="384" width="116" height="40" rx="7"/>
+    <rect class="hub" x="668" y="384" width="116" height="40" rx="7"/><rect class="hub" x="796" y="384" width="116" height="40" rx="7"/>
+    <text class="m mid" x="106" y="408">inbox</text><text class="m mid" x="234" y="408">outbox</text>
+    <text class="m mid" x="416" y="408">inbox</text><text class="m mid" x="544" y="408">outbox</text>
+    <text class="m mid" x="726" y="408">inbox</text><text class="m mid" x="854" y="408">outbox</text>
+  </g>
+
+  <path class="a" d="M170,444 V476" marker-start="url(#ah)" marker-end="url(#ah)"/>
+  <path class="a" d="M480,444 V476" marker-start="url(#ah)" marker-end="url(#ah)"/>
+  <path class="a" d="M790,444 V476" marker-start="url(#ah)" marker-end="url(#ah)"/>
+  <rect class="data" x="30" y="480" width="900" height="54" rx="10"/>
+  <text class="h mid" x="480" y="502">Shared between sessions</text>
+  <text class="s mid" x="480" y="522">notices, plan usage readings, claims on shared servers (~/.cache/atlas)</text>
+</svg>
